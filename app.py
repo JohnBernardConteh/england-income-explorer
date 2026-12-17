@@ -64,7 +64,7 @@ with st.sidebar:
                       width="stretch", on_click=navigate, args=(i,))
     st.divider()
     st.html("""<div class="label">DEVELOPED BY</div><div class="meta"><b>John Bernard Conteh</b><br>
-    MSc Artificial Intelligence<br>University of Wolverhampton<br>Commonwealth Shared Scholar</div>""")
+    MSc Artificial Intelligence<br>University of Wolverhampton<br>Commonwealth Shared Scholar 2025/26</div>""")
     st.divider()
     st.html('<div class="label">TECHNOLOGIES</div><div class="meta">Python · R · Pandas · Plotly<br>Streamlit · Quarto · ggplot2</div>')
     for label,url in [("GitHub repository",GITHUB_URL),("LinkedIn profile",LINKEDIN_URL)]:

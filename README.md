@@ -1,6 +1,9 @@
 # When does the income gap widen?
 
 **John Bernard Conteh** · R, ggplot2, Quarto, Python and Streamlit
+# England Income Explorer
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://england-income-explorer.streamlit.app/)
 
 Among adults with a bachelor's degree in a modified England household sample, the difference in median annual income was **£50 at ages 18–24** and **£24,000 at 35–44**. The dashboard lets readers explore whether the same pattern holds at other education levels.
 

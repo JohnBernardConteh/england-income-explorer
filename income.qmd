@@ -1,0 +1,157 @@
+---
+title: "When does the income gap widen?"
+subtitle: "Age, education and annual income in a modified 2021 England household sample"
+author: "John Bernard Conteh"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    embed-resources: true
+    fig-width: 9
+    fig-height: 4.4
+execute:
+  message: false
+---
+
+Among adults with a bachelor's degree, the female and male medians were just **£50 apart at ages 18–24**. At 35–44, the difference was **£24,000**. How much does a single overall figure hide?
+
+```{r}
+#| label: setup
+library(tidyverse)
+pounds <- scales::label_dollar(prefix = "£", accuracy = 1)
+ages <- c("18–24","25–34","35–44","45–54","55–64","65+")
+levels_ed <- c("Less than Secondary School","Secondary School","Some HE",
+               "Bachelors Degree","Masters or higher")
+groups <- c("Female","Male")
+# Rebuild from the private source when available. Otherwise use the public summaries.
+if (file.exists("datasets/data.csv")) {
+  raw <- read_csv("datasets/data.csv", show_col_types = FALSE)
+  stopifnot(!anyDuplicated(raw[c("ID","Person_ID")]), all(raw$Female %in% 0:1))
+  adults <- raw |> filter(Age >= 18, !is.na(INC)) |>
+    mutate(Group = if_else(Female == 0, "Female", "Male"),
+           Band = cut(Age, c(17,24,34,44,54,64,Inf), labels = ages),
+           Education = str_trim(`Highest Ed`))
+  stopifnot(nrow(adults) == 20089, all(adults$Education %in% levels_ed))
+  summarise_at_level <- function(x, keys) {
+    out <- x |> group_by(across(all_of(c(keys,"Group")))) |>
+      summarise(People = n(), Median = median(INC), Q1 = quantile(INC,.25),
+                Q3 = quantile(INC,.75), .groups = "drop")
+    if (!"Band" %in% keys) out$Band <- "All"
+    if (!"Education" %in% keys) out$Education <- "All"
+    out |> group_by(Band, Education) |> filter(min(People) >= 30) |> ungroup()
+  }
+  summaries <- function(x) {
+    map_dfr(list(character(), "Band", "Education", c("Band","Education")),
+            function(k) summarise_at_level(x,k))
+  }
+  s <- bind_rows("All recorded" = summaries(adults),
+                 "Positive only" = summaries(filter(adults, INC > 0)), .id = "Scope")
+} else {
+  s <- read_csv("data/summary.csv", show_col_types = FALSE) |> rename(Band = `Age band`)
+}
+s <- s |> mutate(Band = factor(Band, c("All", ages)),
+                 Education = factor(Education, c("All", levels_ed)))
+main <- filter(s, Scope == "All recorded")
+overall <- filter(s, Band == "All", Education == "All")
+stopifnot(sum(filter(overall, Scope == "All recorded")$People) == 20089)
+colours <- c(Female = "#00796B", Male = "#B84A22")
+theme_set(theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold")))
+```
+
+## Who enters the comparison?
+
+The file contains 27,410 people in 10,565 households. Household ID and person ID together identify each row. Of 6,173 missing incomes, 6,144 belong to children under 15. Removing every incomplete row would obscure that age pattern.
+
+I restricted the comparison to adults aged 18 or older. Of 20,118 adults, 29 lacked income, leaving **20,089**. All had education recorded. I kept the 1,909 recorded zeros because excluding them changes the question to income among people with positive income.
+
+The module brief codes female as 0. I use female for 0 and male for the remaining binary category, following the original analysis. The modified sample cannot establish national estimates.
+
+## How far apart are typical incomes?
+
+The mean was £29,275 compared with a median of £20,000. With annual income reaching £720,000, a small number of large values can pull the mean upwards. The median gives the midpoint and the quartiles show how widely incomes vary around it.
+
+```{r}
+#| label: fig-spread
+#| fig-height: 2.8
+#| fig-cap: "Dots mark medians. Each line covers the middle half of the group."
+filter(main, Band == "All", Education == "All") |>
+  ggplot(aes(Median, Group, colour = Group)) +
+  geom_segment(aes(x = Q1, xend = Q3, yend = Group), linewidth = 3, alpha = .4) +
+  geom_point(size = 4) + scale_colour_manual(values = colours, guide = "none") +
+  scale_x_continuous(labels = pounds, limits = c(0,50000)) +
+  labs(title = "The two income distributions overlap", x = "Annual income", y = NULL)
+```
+
+The female median was £28,060 across 9,583 adults. The male median was £13,600 across 10,506 adults. Despite the £14,460 difference, both middle ranges include incomes from £13,500 to £27,800. Group membership alone tells us little about an individual's exact income.
+
+## Where is the difference largest?
+
+```{r}
+#| label: fig-age
+#| fig-cap: "Each point represents a different group of adults observed in 2021."
+filter(main, Band != "All", Education == "All") |>
+  ggplot(aes(Band, Median, colour = Group, shape = Group, group = Group)) +
+  geom_line(linewidth = 1) + geom_point(size = 3) +
+  scale_colour_manual(values = colours) + scale_y_continuous(labels = pounds) +
+  expand_limits(y = 0) +
+  labs(title = "Both medians peak at 45–54, but the gap peaks later",
+       x = "Age at observation", y = "Median annual income")
+```
+
+At 45–54, the medians were £38,000 and £20,000. At 55–64, the female median was £3,390 lower and the male median £6,500 lower. This unequal difference widened the gap to **£21,110**. At 65 and over it narrowed to £12,000. These comparisons involve different people, so they cannot show the effect of ageing or retirement.
+
+## Does education change the picture?
+
+```{r}
+#| label: fig-education
+#| fig-cap: "Some HE indicates some higher education. Each point is a group median."
+filter(main, Band == "All", Education != "All") |>
+  ggplot(aes(Median, Education, colour = Group, shape = Group)) +
+  geom_line(aes(group = Education), orientation = "x", colour = "grey75") +
+  geom_point(size = 3.5) + scale_colour_manual(values = colours) +
+  scale_x_continuous(labels = pounds) + expand_limits(x = 0) +
+  labs(title = "Higher education levels coincide with higher medians",
+       x = "Median annual income", y = NULL)
+```
+
+The absolute gap rises from £7,400 below secondary level to £25,200 at master's level or above. The relative comparison moves differently. The male median is 47% of the female median below secondary level (£6,600 versus £14,000) and 60% at master's level or above (£37,200 versus £62,400). A larger pound difference can coexist with a smaller proportional difference.
+
+## Comparing age and education together
+
+```{r}
+#| label: fig-cross
+#| fig-cap: "Female median minus male median. Grey indicates an omitted comparison."
+cells <- main |> filter(Band != "All", Education != "All") |>
+  select(Band, Education, Group, Median) |> pivot_wider(names_from = Group, values_from = Median) |>
+  mutate(gap = Female - Male) |> droplevels() |> complete(Band, Education)
+stopifnot(sum(cells$gap > 0, na.rm = TRUE) == 29)
+ggplot(cells, aes(Band, Education, fill = gap)) +
+  geom_tile(colour = "white", linewidth = 1) +
+  geom_text(aes(label = if_else(is.na(gap), "Omitted", pounds(gap)),
+                colour = if_else(coalesce(gap,0) > 16000,"white","#132D40")), size = 3.3) +
+  scale_colour_identity() +
+  scale_fill_gradient(low = "#E1F4EF", high = "#005354", na.value = "grey92", guide = "none") +
+  labs(title = "The gap varies even within the same education level", x = "Age", y = NULL)
+```
+
+I required 30 people in each group to limit reliance on small cells. This descriptive rule excludes the youngest master's group and does not guarantee precision. The female median was higher in all 29 retained comparisons.
+
+For bachelor's degree holders aged 18–24, the medians were £15,050 and £15,000 (79 and 119 people). At 35–44 they were £55,000 and £31,000 (341 and 399 people). The £50 difference deserves particular caution because modest changes to the younger sample could change its direction.
+
+## How much do zeros matter?
+
+```{r}
+overall |> select(Scope, Group, People, Median) |>
+  mutate(Median = pounds(Median)) |> knitr::kable(format.args = list(big.mark = ","))
+```
+
+Excluding zeros removes 532 female records (5.6%) and 1,377 male records (13.1%). The male median rises by £3,200, compared with £1,940 for the female group. The gap narrows by £1,260 to **£13,200**. Its direction survives this change, though the size depends on who is included.
+
+## What can we conclude?
+
+Age and education reveal differences that the overall £14,460 gap conceals. Comparing people within the same broad age and education categories preserves the direction while revealing near parity in one group. Annual income does not measure hourly pay. The file lacks hours worked, occupation and sources of income. People within households may also share economic circumstances. These unweighted descriptions cannot establish discrimination, the return to a degree or a causal explanation.
+
+**Source.** University of Wolverhampton, 7CS034 Data Science assessment brief and modified England household teaching dataset (2021). Methods follow [R for Data Science, 2nd edition](https://r4ds.hadley.nz/).

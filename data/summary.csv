@@ -1,0 +1,165 @@
+Group,People,Median,Q1,Q3,Age band,Education,Scope
+Female,9583,28060.0,13500.0,47200.0,All,All,All recorded
+Male,10506,13600.0,5000.0,27800.0,All,All,All recorded
+Female,1197,9500.0,2500.0,18800.0,18–24,All,All recorded
+Male,1202,6000.0,1112.5,13525.0,18–24,All,All recorded
+Female,1848,27000.0,15000.0,40052.5,25–34,All,All recorded
+Male,1952,15800.0,5000.0,28000.0,25–34,All,All recorded
+Female,2160,35000.0,20725.0,54000.0,35–44,All,All recorded
+Male,2240,18000.0,6000.0,33000.0,35–44,All,All recorded
+Female,1812,38000.0,20000.0,62000.0,45–54,All,All recorded
+Male,1881,20000.0,7200.0,35030.0,45–54,All,All recorded
+Female,1141,34610.0,16000.0,57600.0,55–64,All,All recorded
+Male,1305,13500.0,3500.0,30000.0,55–64,All,All recorded
+Female,1425,22500.0,12450.0,38330.0,65+,All,All recorded
+Male,1926,10500.0,6000.0,20000.0,65+,All,All recorded
+Female,2058,14000.0,6000.0,25000.0,All,Less than Secondary School,All recorded
+Male,2116,6600.0,1000.0,13607.5,All,Less than Secondary School,All recorded
+Female,2636,25000.0,13300.0,38000.0,All,Secondary School,All recorded
+Male,3094,12000.0,4900.0,22000.0,All,Secondary School,All recorded
+Female,2611,30500.0,17000.0,47385.0,All,Some HE,All recorded
+Male,3096,16000.0,6190.0,28725.0,All,Some HE,All recorded
+Female,1452,44952.0,28000.0,71010.0,All,Bachelors Degree,All recorded
+Male,1463,26900.0,10000.0,42010.0,All,Bachelors Degree,All recorded
+Female,826,62400.0,38525.0,101750.0,All,Masters or higher,All recorded
+Male,737,37200.0,20100.0,57000.0,All,Masters or higher,All recorded
+Female,374,5000.0,442.5,12575.0,18–24,Less than Secondary School,All recorded
+Male,291,1900.0,0.0,7000.0,18–24,Less than Secondary School,All recorded
+Female,353,12100.0,4900.0,20000.0,18–24,Secondary School,All recorded
+Male,333,6800.0,1500.0,14000.0,18–24,Secondary School,All recorded
+Female,386,10000.0,3150.0,20000.0,18–24,Some HE,All recorded
+Male,450,7250.0,2525.0,14000.0,18–24,Some HE,All recorded
+Female,79,15050.0,8075.0,33550.0,18–24,Bachelors Degree,All recorded
+Male,119,15000.0,7050.0,26000.0,18–24,Bachelors Degree,All recorded
+Female,322,14200.0,6050.0,24000.0,25–34,Less than Secondary School,All recorded
+Male,295,6100.0,0.0,12450.0,25–34,Less than Secondary School,All recorded
+Female,510,24000.0,14700.0,35000.0,25–34,Secondary School,All recorded
+Male,492,12000.0,3775.0,21125.0,25–34,Secondary School,All recorded
+Female,531,29000.0,19350.0,40000.0,25–34,Some HE,All recorded
+Male,631,17000.0,6900.0,26200.0,25–34,Some HE,All recorded
+Female,390,38580.0,25000.0,55000.0,25–34,Bachelors Degree,All recorded
+Male,401,27000.0,12400.0,39000.0,25–34,Bachelors Degree,All recorded
+Female,95,47100.0,32750.0,68425.0,25–34,Masters or higher,All recorded
+Male,133,32000.0,18470.0,49000.0,25–34,Masters or higher,All recorded
+Female,346,17550.0,10000.0,30000.0,35–44,Less than Secondary School,All recorded
+Male,307,8200.0,45.0,17000.0,35–44,Less than Secondary School,All recorded
+Female,632,30000.0,18850.0,42000.0,35–44,Secondary School,All recorded
+Male,600,15000.0,6000.0,23325.0,35–44,Secondary School,All recorded
+Female,645,38050.0,26840.0,52000.0,35–44,Some HE,All recorded
+Male,746,20000.0,7200.0,33000.0,35–44,Some HE,All recorded
+Female,341,55000.0,35600.0,80000.0,35–44,Bachelors Degree,All recorded
+Male,399,31000.0,10250.0,48000.0,35–44,Bachelors Degree,All recorded
+Female,196,66300.0,40500.0,100000.0,35–44,Masters or higher,All recorded
+Male,188,36950.0,12325.0,55125.0,35–44,Masters or higher,All recorded
+Female,292,18000.0,7375.0,32200.0,45–54,Less than Secondary School,All recorded
+Male,265,7000.0,0.0,16700.0,45–54,Less than Secondary School,All recorded
+Female,421,30000.0,18000.0,45000.0,45–54,Secondary School,All recorded
+Male,527,15000.0,6025.0,25850.0,45–54,Secondary School,All recorded
+Female,521,40410.0,25800.0,60000.0,45–54,Some HE,All recorded
+Male,586,22000.0,10125.0,34425.0,45–54,Some HE,All recorded
+Female,329,52100.0,32000.0,83000.0,45–54,Bachelors Degree,All recorded
+Male,298,30000.0,12125.0,46975.0,45–54,Bachelors Degree,All recorded
+Female,249,73000.0,46000.0,116000.0,45–54,Masters or higher,All recorded
+Male,205,45000.0,30000.0,59250.0,45–54,Masters or higher,All recorded
+Female,254,16850.0,7325.0,32875.0,55–64,Less than Secondary School,All recorded
+Male,302,6750.0,525.0,15000.0,55–64,Less than Secondary School,All recorded
+Female,322,29820.0,15667.5,46075.0,55–64,Secondary School,All recorded
+Male,456,12000.0,2675.0,23925.0,55–64,Secondary School,All recorded
+Female,247,38100.0,19350.0,54900.0,55–64,Some HE,All recorded
+Male,319,16840.0,6050.0,33250.0,55–64,Some HE,All recorded
+Female,156,57500.0,34750.0,104375.0,55–64,Bachelors Degree,All recorded
+Male,119,30100.0,8050.0,45600.0,55–64,Bachelors Degree,All recorded
+Female,162,63170.0,39250.0,114180.0,55–64,Masters or higher,All recorded
+Male,109,40000.0,21500.0,60140.0,55–64,Masters or higher,All recorded
+Female,470,14750.0,8225.0,23375.0,65+,Less than Secondary School,All recorded
+Male,656,8000.0,5000.0,12670.0,65+,Less than Secondary School,All recorded
+Female,398,22345.0,13350.0,33850.0,65+,Secondary School,All recorded
+Male,686,10310.0,6000.0,19325.0,65+,Secondary School,All recorded
+Female,281,28000.0,17000.0,42600.0,65+,Some HE,All recorded
+Male,364,13800.0,8000.0,24525.0,65+,Some HE,All recorded
+Female,157,35400.0,21000.0,51600.0,65+,Bachelors Degree,All recorded
+Male,127,19830.0,8850.0,35150.0,65+,Bachelors Degree,All recorded
+Female,119,47200.0,29150.0,123750.0,65+,Masters or higher,All recorded
+Male,93,30800.0,16200.0,49000.0,65+,Masters or higher,All recorded
+Female,9051,30000.0,15600.0,49000.0,All,All,Positive only
+Male,9129,16800.0,8000.0,30000.0,All,All,Positive only
+Female,1023,12000.0,5300.0,20000.0,18–24,All,Positive only
+Male,986,8425.0,3800.0,15000.0,18–24,All,Positive only
+Female,1737,28500.0,18000.0,42000.0,25–34,All,Positive only
+Male,1656,19000.0,10000.0,30000.0,25–34,All,Positive only
+Female,2082,36400.0,23000.0,55000.0,35–44,All,Positive only
+Male,1937,21500.0,10300.0,36000.0,35–44,All,Positive only
+Female,1739,40000.0,23000.0,64100.0,45–54,All,Positive only
+Male,1640,23350.0,12000.0,38650.0,45–54,All,Positive only
+Female,1095,35800.0,18000.0,59400.0,55–64,All,Positive only
+Male,1086,18000.0,8000.0,33075.0,55–64,All,Positive only
+Female,1375,23400.0,13500.0,39050.0,65+,All,Positive only
+Male,1824,11000.0,6400.0,20907.5,65+,All,Positive only
+Female,1819,15900.0,8400.0,27000.0,All,Less than Secondary School,Positive only
+Male,1666,9000.0,5200.0,16000.0,All,Less than Secondary School,Positive only
+Female,2505,26000.0,15000.0,39000.0,All,Secondary School,Positive only
+Male,2682,14000.0,7032.5,23800.0,All,Secondary School,Positive only
+Female,2494,32000.0,19000.0,48200.0,All,Some HE,Positive only
+Male,2763,18100.0,9500.0,30000.0,All,Some HE,Positive only
+Female,1418,45600.0,28850.0,72000.0,All,Bachelors Degree,Positive only
+Male,1327,29800.0,15140.0,44800.0,All,Bachelors Degree,Positive only
+Female,815,63000.0,40000.0,102860.0,All,Masters or higher,Positive only
+Male,691,40000.0,24750.0,59050.0,All,Masters or higher,Positive only
+Female,287,7900.0,3150.0,16600.0,18–24,Less than Secondary School,Positive only
+Male,201,4900.0,1800.0,9000.0,18–24,Less than Secondary School,Positive only
+Female,316,14000.0,6000.0,21100.0,18–24,Secondary School,Positive only
+Male,277,9000.0,3800.0,15000.0,18–24,Secondary School,Positive only
+Female,341,12000.0,6000.0,20800.0,18–24,Some HE,Positive only
+Male,392,9050.0,4575.0,15000.0,18–24,Some HE,Positive only
+Female,74,16740.0,9125.0,34750.0,18–24,Bachelors Degree,Positive only
+Male,112,17350.0,8925.0,27375.0,18–24,Bachelors Degree,Positive only
+Female,275,16500.0,10000.0,26550.0,25–34,Less than Secondary School,Positive only
+Male,204,10000.0,5800.0,15050.0,25–34,Less than Secondary School,Positive only
+Female,481,25000.0,16000.0,35000.0,25–34,Secondary School,Positive only
+Male,410,15000.0,8000.0,24000.0,25–34,Secondary School,Positive only
+Female,505,30000.0,20500.0,40000.0,25–34,Some HE,Positive only
+Male,559,19000.0,10450.0,28000.0,25–34,Some HE,Positive only
+Female,383,39000.0,25610.0,55600.0,25–34,Bachelors Degree,Positive only
+Male,359,29000.0,19500.0,40150.0,25–34,Bachelors Degree,Positive only
+Female,93,47500.0,35000.0,69600.0,25–34,Masters or higher,Positive only
+Male,124,33320.0,24180.0,50032.5,25–34,Masters or higher,Positive only
+Female,314,19000.0,12000.0,31650.0,35–44,Less than Secondary School,Positive only
+Male,230,13000.0,6400.0,19950.0,35–44,Less than Secondary School,Positive only
+Female,610,31550.0,20000.0,42000.0,35–44,Secondary School,Positive only
+Male,528,16800.0,9000.0,25000.0,35–44,Secondary School,Positive only
+Female,631,39500.0,28000.0,52000.0,35–44,Some HE,Positive only
+Male,655,23500.0,12000.0,35000.0,35–44,Some HE,Positive only
+Female,335,56000.0,38500.0,80075.0,35–44,Bachelors Degree,Positive only
+Male,356,35000.0,20000.0,50000.0,35–44,Bachelors Degree,Positive only
+Female,192,67300.0,42812.5,100250.0,35–44,Masters or higher,Positive only
+Male,168,41410.0,23000.0,58500.0,35–44,Masters or higher,Positive only
+Female,264,20000.0,10000.0,35000.0,45–54,Less than Secondary School,Positive only
+Male,188,13000.0,6325.0,20000.0,45–54,Less than Secondary School,Positive only
+Female,402,31985.0,19700.0,45000.0,45–54,Secondary School,Positive only
+Male,454,19350.0,10025.0,28000.0,45–54,Secondary School,Positive only
+Female,506,42000.0,28000.0,60000.0,45–54,Some HE,Positive only
+Male,530,24130.0,13400.0,36000.0,45–54,Some HE,Positive only
+Female,321,53000.0,33800.0,84000.0,45–54,Bachelors Degree,Positive only
+Male,268,33750.0,18000.0,50000.0,45–54,Bachelors Degree,Positive only
+Female,246,73525.0,46952.5,116753.0,45–54,Masters or higher,Positive only
+Male,200,45050.0,31000.0,60000.0,45–54,Masters or higher,Positive only
+Female,238,17900.0,8600.0,34375.0,55–64,Less than Secondary School,Positive only
+Male,233,9500.0,5530.0,17100.0,55–64,Less than Secondary School,Positive only
+Female,307,30130.0,17460.0,47750.0,55–64,Secondary School,Positive only
+Male,365,16000.0,7400.0,27000.0,55–64,Secondary School,Positive only
+Female,236,39650.0,21450.0,55250.0,55–64,Some HE,Positive only
+Male,275,21800.0,10000.0,38900.0,55–64,Some HE,Positive only
+Female,153,58000.0,35000.0,105500.0,55–64,Bachelors Degree,Positive only
+Male,107,34000.0,17455.0,47875.0,55–64,Bachelors Degree,Positive only
+Female,161,63340.0,40000.0,114240.0,55–64,Masters or higher,Positive only
+Male,106,40650.0,22597.5,60335.0,55–64,Masters or higher,Positive only
+Female,441,15400.0,9500.0,23700.0,65+,Less than Secondary School,Positive only
+Male,610,8600.0,5700.0,13300.0,65+,Less than Secondary School,Positive only
+Female,389,22800.0,13780.0,34000.0,65+,Secondary School,Positive only
+Male,648,11000.0,6275.0,19922.5,65+,Secondary School,Positive only
+Female,275,28570.0,17750.0,43350.0,65+,Some HE,Positive only
+Male,352,14235.0,8500.0,24925.0,65+,Some HE,Positive only
+Female,152,36025.0,21955.0,52225.0,65+,Bachelors Degree,Positive only
+Male,125,19900.0,9400.0,35300.0,65+,Bachelors Degree,Positive only
+Female,118,47650.0,29500.0,123875.0,65+,Masters or higher,Positive only
+Male,89,33000.0,17500.0,50800.0,65+,Masters or higher,Positive only

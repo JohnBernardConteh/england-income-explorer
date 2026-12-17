@@ -1,0 +1,9 @@
+datasets/
+data.csv
+*.pdf
+__pycache__/
+.venv/
+.Rhistory
+.RData
+.quarto/
+*_files/

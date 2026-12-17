@@ -1,0 +1,922 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does the income gap widen?</title>
+<style>body{margin:auto;max-width:860px;padding:5%;font:18px/1.65 system-ui;color:#16334a}header{background:#10354a;color:white;padding:5%;border-top:7px solid #29b69d}h1{font: bold clamp(34px,5vw,56px)/1.1 Georgia}h2{margin-top:2em;border-top:1px solid #bedbd9;padding-top:1em;color:#00665a}svg{width:100%;height:auto;min-width:580px}.figure{overflow:auto;font-size:15px;color:#456}table{width:100%;font-size:90%;text-align:right;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ccd}a{color:teal}</style>
+<header>ENGLAND &nbsp; / &nbsp; 2021 &nbsp; • &nbsp; MODIFIED HOUSEHOLD SAMPLE<h1>When does the income gap widen?</h1>John Bernard Conteh &nbsp; · &nbsp; Data Science</header><p>Among adults with a bachelor's degree, the female and male medians were just <strong>£50 apart at ages 18–24</strong>. At 35–44, the difference was <strong>£24,000</strong>. How much does a single overall figure hide?</p>
+
+<h2>Who enters the comparison?</h2>
+
+<p>The file contains 27,410 people in 10,565 households. Household ID and person ID together identify each row. Of 6,173 missing incomes, 6,144 belong to children under 15. Removing every incomplete row would obscure that age pattern.</p>
+
+<p>I restricted the comparison to adults aged 18 or older. Of 20,118 adults, 29 lacked income, leaving <strong>20,089</strong>. All had education recorded. I kept the 1,909 recorded zeros because excluding them changes the question to income among people with positive income.</p>
+
+<p>The module brief codes female as 0. I use female for 0 and male for the remaining binary category, following the original analysis. The modified sample cannot establish national estimates.</p>
+
+<h2>How far apart are typical incomes?</h2>
+
+<p>The mean was £29,275 compared with a median of £20,000. With annual income reaching £720,000, a small number of large values can pull the mean upwards. The median gives the midpoint and the quartiles show how widely incomes vary around it.</p>
+
+<div class="figure"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="216pt" viewBox="0 0 720 216" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T02:09:15.358970</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 216 
+L 720 216 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.154928 195.321635 
+L 716.99976 195.321635 
+L 716.99976 3.00024 
+L 47.154928 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 47.154928 195.321635 
+L 47.154928 3.00024 
+" clip-path="url(#p5b697de999)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="47.154928" y="210.920073" transform="rotate(-0 47.154928 210.920073)">£0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 182.998536 195.321635 
+L 182.998536 3.00024 
+" clip-path="url(#p5b697de999)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="182.998536" y="210.920073" transform="rotate(-0 182.998536 210.920073)">£10,000</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 318.842144 195.321635 
+L 318.842144 3.00024 
+" clip-path="url(#p5b697de999)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="318.842144" y="210.920073" transform="rotate(-0 318.842144 210.920073)">£20,000</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 454.685752 195.321635 
+L 454.685752 3.00024 
+" clip-path="url(#p5b697de999)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="454.685752" y="210.920073" transform="rotate(-0 454.685752 210.920073)">£30,000</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 590.529361 195.321635 
+L 590.529361 3.00024 
+" clip-path="url(#p5b697de999)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="590.529361" y="210.920073" transform="rotate(-0 590.529361 210.920073)">£40,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="39.154928" y="151.040505" transform="rotate(-0 39.154928 151.040505)">Male</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="39.154928" y="54.879807" transform="rotate(-0 39.154928 54.879807)">Female</text>
+     </g>
+    </g>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m34baa96259" d="M 0 5.244044 
+C 1.390737 5.244044 2.7247 4.691499 3.708099 3.708099 
+C 4.691499 2.7247 5.244044 1.390737 5.244044 0 
+C 5.244044 -1.390737 4.691499 -2.7247 3.708099 -3.708099 
+C 2.7247 -4.691499 1.390737 -5.244044 0 -5.244044 
+C -1.390737 -5.244044 -2.7247 -4.691499 -3.708099 -3.708099 
+C -4.691499 -2.7247 -5.244044 -1.390737 -5.244044 0 
+C -5.244044 1.390737 -4.691499 2.7247 -3.708099 3.708099 
+C -2.7247 4.691499 -1.390737 5.244044 0 5.244044 
+z
+" style="stroke: #00796b"/>
+    </defs>
+    <g clip-path="url(#p5b697de999)">
+     <use xlink:href="#m34baa96259" x="428.332092" y="51.080589" style="fill: #00796b; stroke: #00796b"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m30a2de54c9" d="M 0 5.244044 
+C 1.390737 5.244044 2.7247 4.691499 3.708099 3.708099 
+C 4.691499 2.7247 5.244044 1.390737 5.244044 0 
+C 5.244044 -1.390737 4.691499 -2.7247 3.708099 -3.708099 
+C 2.7247 -4.691499 1.390737 -5.244044 0 -5.244044 
+C -1.390737 -5.244044 -2.7247 -4.691499 -3.708099 -3.708099 
+C -4.691499 -2.7247 -5.244044 -1.390737 -5.244044 0 
+C -5.244044 1.390737 -4.691499 2.7247 -3.708099 3.708099 
+C -2.7247 4.691499 -1.390737 5.244044 0 5.244044 
+z
+" style="stroke: #b84a22"/>
+    </defs>
+    <g clip-path="url(#p5b697de999)">
+     <use xlink:href="#m30a2de54c9" x="231.902235" y="147.241286" style="fill: #b84a22; stroke: #b84a22"/>
+    </g>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 230.543799 51.080589 
+L 688.336759 51.080589 
+" clip-path="url(#p5b697de999)" style="fill: none; stroke: #00796b; stroke-opacity: 0.35; stroke-width: 9"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 115.076732 147.241286 
+L 424.800159 147.241286 
+" clip-path="url(#p5b697de999)" style="fill: none; stroke: #b84a22; stroke-opacity: 0.35; stroke-width: 9"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5b697de999">
+   <rect x="47.154928" y="3.00024" width="669.844832" height="192.321395"/>
+  </clipPath>
+ </defs>
+</svg>
+<p>Dots mark medians. Each line covers the middle half of the group.</p></div>
+
+<p>The female median was £28,060 across 9,583 adults. The male median was £13,600 across 10,506 adults. Despite the £14,460 difference, both middle ranges include incomes from £13,500 to £27,800. Group membership alone tells us little about an individual's exact income.</p>
+
+<h2>Where is the difference largest?</h2>
+
+<div class="figure"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="331.2pt" viewBox="0 0 720 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T02:09:15.421789</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 331.2 
+L 720 331.2 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 52.353365 310.521635 
+L 716.99976 310.521635 
+L 716.99976 3.00024 
+L 52.353365 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="82.564565" y="326.120072" transform="rotate(-0 82.564565 326.120072)">18–24</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="203.409364" y="326.120072" transform="rotate(-0 203.409364 326.120072)">25–34</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="324.254163" y="326.120072" transform="rotate(-0 324.254163 326.120072)">35–44</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="445.098962" y="326.120072" transform="rotate(-0 445.098962 326.120072)">45–54</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="565.943761" y="326.120072" transform="rotate(-0 565.943761 326.120072)">55–64</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="686.78856" y="326.120072" transform="rotate(-0 686.78856 326.120072)">65+</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 52.353365 310.521635 
+L 716.99976 310.521635 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="314.320854" transform="rotate(-0 44.353365 314.320854)">£0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 52.353365 271.693176 
+L 716.99976 271.693176 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="275.492395" transform="rotate(-0 44.353365 275.492395)">£5,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 52.353365 232.864717 
+L 716.99976 232.864717 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="236.663936" transform="rotate(-0 44.353365 236.663936)">£10,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 52.353365 194.036258 
+L 716.99976 194.036258 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="197.835477" transform="rotate(-0 44.353365 197.835477)">£15,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <path d="M 52.353365 155.207799 
+L 716.99976 155.207799 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="159.007018" transform="rotate(-0 44.353365 159.007018)">£20,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_17">
+      <path d="M 52.353365 116.37934 
+L 716.99976 116.37934 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="120.178559" transform="rotate(-0 44.353365 120.178559)">£25,000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19">
+      <path d="M 52.353365 77.550881 
+L 716.99976 77.550881 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="81.3501" transform="rotate(-0 44.353365 81.3501)">£30,000</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_21">
+      <path d="M 52.353365 38.722422 
+L 716.99976 38.722422 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="44.353365" y="42.521641" transform="rotate(-0 44.353365 42.521641)">£35,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <path d="M 82.564565 236.747563 
+L 203.409364 100.847957 
+L 324.254163 38.722422 
+L 445.098962 15.425347 
+L 565.943761 41.751042 
+L 686.78856 135.79357 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #00796b; stroke-width: 2.5; stroke-linecap: square"/>
+    <defs>
+     <path id="md8ba85db0e" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #00796b"/>
+    </defs>
+    <g clip-path="url(#p900ebf5cea)">
+     <use xlink:href="#md8ba85db0e" x="82.564565" y="236.747563" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#md8ba85db0e" x="203.409364" y="100.847957" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#md8ba85db0e" x="324.254163" y="38.722422" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#md8ba85db0e" x="445.098962" y="15.425347" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#md8ba85db0e" x="565.943761" y="41.751042" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#md8ba85db0e" x="686.78856" y="135.79357" style="fill: #00796b; stroke: #00796b"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <path d="M 82.564565 263.927484 
+L 203.409364 187.823705 
+L 324.254163 170.739183 
+L 445.098962 155.207799 
+L 565.943761 205.684796 
+L 686.78856 228.981871 
+" clip-path="url(#p900ebf5cea)" style="fill: none; stroke: #b84a22; stroke-width: 2.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m2edd1098cd" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: #b84a22; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p900ebf5cea)">
+     <use xlink:href="#m2edd1098cd" x="82.564565" y="263.927484" style="fill: #b84a22; stroke: #b84a22; stroke-linejoin: miter"/>
+     <use xlink:href="#m2edd1098cd" x="203.409364" y="187.823705" style="fill: #b84a22; stroke: #b84a22; stroke-linejoin: miter"/>
+     <use xlink:href="#m2edd1098cd" x="324.254163" y="170.739183" style="fill: #b84a22; stroke: #b84a22; stroke-linejoin: miter"/>
+     <use xlink:href="#m2edd1098cd" x="445.098962" y="155.207799" style="fill: #b84a22; stroke: #b84a22; stroke-linejoin: miter"/>
+     <use xlink:href="#m2edd1098cd" x="565.943761" y="205.684796" style="fill: #b84a22; stroke: #b84a22; stroke-linejoin: miter"/>
+     <use xlink:href="#m2edd1098cd" x="686.78856" y="228.981871" style="fill: #b84a22; stroke: #b84a22; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_25">
+     <path d="M 61.353365 16.098677 
+L 71.353365 16.098677 
+L 81.353365 16.098677 
+" style="fill: none; stroke: #00796b; stroke-width: 2.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#md8ba85db0e" x="71.353365" y="16.098677" style="fill: #00796b; stroke: #00796b"/>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="89.353365" y="19.598677" transform="rotate(-0 89.353365 19.598677)">Female</text>
+    </g>
+    <g id="line2d_26">
+     <path d="M 61.353365 30.776802 
+L 71.353365 30.776802 
+L 81.353365 30.776802 
+" style="fill: none; stroke: #b84a22; stroke-width: 2.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m2edd1098cd" x="71.353365" y="30.776802" style="fill: #b84a22; stroke: #b84a22; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="89.353365" y="34.276802" transform="rotate(-0 89.353365 34.276802)">Male</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p900ebf5cea">
+   <rect x="52.353365" y="3.00024" width="664.646395" height="307.521395"/>
+  </clipPath>
+ </defs>
+</svg>
+<p>Each point represents a different group of adults observed in 2021.</p></div>
+
+<p>At 45–54, the medians were £38,000 and £20,000. At 55–64, the female median was £3,390 lower and the male median £6,500 lower. This unequal difference widened the gap to <strong>£21,110</strong>. At 65 and over it narrowed to £12,000. These comparisons involve different people, so they cannot show the effect of ageing or retirement.</p>
+
+<h2>Does education change the picture?</h2>
+
+<div class="figure"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="331.2pt" viewBox="0 0 720 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T02:09:15.483361</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 331.2 
+L 720 331.2 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 151.389302 310.521635 
+L 716.99976 310.521635 
+L 716.99976 3.00024 
+L 151.389302 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 151.389302 310.521635 
+L 151.389302 3.00024 
+" clip-path="url(#pa1e85bf0d2)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="151.389302" y="326.120072" transform="rotate(-0 151.389302 326.120072)">£0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 238.15268 310.521635 
+L 238.15268 3.00024 
+" clip-path="url(#pa1e85bf0d2)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="238.15268" y="326.120072" transform="rotate(-0 238.15268 326.120072)">£10,000</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 324.916057 310.521635 
+L 324.916057 3.00024 
+" clip-path="url(#pa1e85bf0d2)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="324.916057" y="326.120072" transform="rotate(-0 324.916057 326.120072)">£20,000</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 411.679435 310.521635 
+L 411.679435 3.00024 
+" clip-path="url(#pa1e85bf0d2)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="411.679435" y="326.120072" transform="rotate(-0 411.679435 326.120072)">£30,000</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 498.442812 310.521635 
+L 498.442812 3.00024 
+" clip-path="url(#pa1e85bf0d2)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="498.442812" y="326.120072" transform="rotate(-0 498.442812 326.120072)">£40,000</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 585.20619 310.521635 
+L 585.20619 3.00024 
+" clip-path="url(#pa1e85bf0d2)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="585.20619" y="326.120072" transform="rotate(-0 585.20619 326.120072)">£50,000</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 671.969567 310.521635 
+L 671.969567 3.00024 
+" clip-path="url(#pa1e85bf0d2)" style="fill: none; stroke: #dbe6eb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="671.969567" y="326.120072" transform="rotate(-0 671.969567 326.120072)">£60,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="300.342609" transform="rotate(-0 143.389302 300.342609)">Less than Secondary School</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="230.451382" transform="rotate(-0 143.389302 230.451382)">Secondary School</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="160.560156" transform="rotate(-0 143.389302 160.560156)">Some HE</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="90.66893" transform="rotate(-0 143.389302 90.66893)">Bachelors Degree</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="20.777704" transform="rotate(-0 143.389302 20.777704)">Masters or higher</text>
+     </g>
+    </g>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mb40ef6884d" d="M 0 4.609772 
+C 1.222526 4.609772 2.395145 4.124058 3.259601 3.259601 
+C 4.124058 2.395145 4.609772 1.222526 4.609772 0 
+C 4.609772 -1.222526 4.124058 -2.395145 3.259601 -3.259601 
+C 2.395145 -4.124058 1.222526 -4.609772 0 -4.609772 
+C -1.222526 -4.609772 -2.395145 -4.124058 -3.259601 -3.259601 
+C -4.124058 -2.395145 -4.609772 -1.222526 -4.609772 0 
+C -4.609772 1.222526 -4.124058 2.395145 -3.259601 3.259601 
+C -2.395145 4.124058 -1.222526 4.609772 0 4.609772 
+z
+" style="stroke: #00796b"/>
+    </defs>
+    <g clip-path="url(#pa1e85bf0d2)">
+     <use xlink:href="#mb40ef6884d" x="272.858031" y="296.54339" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#mb40ef6884d" x="368.297746" y="226.652164" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#mb40ef6884d" x="416.017604" y="156.760937" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#mb40ef6884d" x="541.408037" y="86.869711" style="fill: #00796b; stroke: #00796b"/>
+     <use xlink:href="#mb40ef6884d" x="692.792778" y="16.978485" style="fill: #00796b; stroke: #00796b"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="mf36ec47699" d="M -4.609772 4.609772 
+L 4.609772 4.609772 
+L 4.609772 -4.609772 
+L -4.609772 -4.609772 
+z
+" style="stroke: #b84a22"/>
+    </defs>
+    <g clip-path="url(#pa1e85bf0d2)">
+     <use xlink:href="#mf36ec47699" x="208.653132" y="296.54339" style="fill: #b84a22; stroke: #b84a22"/>
+     <use xlink:href="#mf36ec47699" x="255.505355" y="226.652164" style="fill: #b84a22; stroke: #b84a22"/>
+     <use xlink:href="#mf36ec47699" x="290.210706" y="156.760937" style="fill: #b84a22; stroke: #b84a22"/>
+     <use xlink:href="#mf36ec47699" x="384.782788" y="86.869711" style="fill: #b84a22; stroke: #b84a22"/>
+     <use xlink:href="#mf36ec47699" x="474.149067" y="16.978485" style="fill: #b84a22; stroke: #b84a22"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="PathCollection_3">
+     <g>
+      <use xlink:href="#mb40ef6884d" x="170.389302" y="16.973677" style="fill: #00796b; stroke: #00796b"/>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="188.389302" y="19.598677" transform="rotate(-0 188.389302 19.598677)">Female</text>
+    </g>
+    <g id="PathCollection_4">
+     <g>
+      <use xlink:href="#mf36ec47699" x="170.389302" y="31.651802" style="fill: #b84a22; stroke: #b84a22"/>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="188.389302" y="34.276802" transform="rotate(-0 188.389302 34.276802)">Male</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa1e85bf0d2">
+   <rect x="151.389302" y="3.00024" width="565.610457" height="307.521395"/>
+  </clipPath>
+ </defs>
+</svg>
+<p>Some HE indicates some higher education. Each point is a group median.</p></div>
+
+<p>The absolute gap rises from £7,400 below secondary level to £25,200 at master's level or above. The relative comparison moves differently. The male median is 47% of the female median below secondary level (£6,600 versus £14,000) and 60% at master's level or above (£37,200 versus £62,400). A larger pound difference can coexist with a smaller proportional difference.</p>
+
+<h2>Comparing age and education together</h2>
+
+<div class="figure"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="331.2pt" viewBox="0 0 720 331.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T02:09:15.606448</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 331.2 
+L 720 331.2 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 151.389302 310.521635 
+L 716.99976 310.521635 
+L 716.99976 3.00024 
+L 151.389302 3.00024 
+z
+" style="fill: #eeeeee"/>
+   </g>
+   <g clip-path="url(#pf6e4a0aa19)">
+    <image xlink:href="data:image/png;base64,
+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" id="imagee415164a47" transform="scale(1 -1) translate(0 -308.16)" x="151.389302" y="-2.361635" width="565.92" height="308.16"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="198.523507" y="326.120072" transform="rotate(-0 198.523507 326.120072)">18–24</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="292.791917" y="326.120072" transform="rotate(-0 292.791917 326.120072)">25–34</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="387.060326" y="326.120072" transform="rotate(-0 387.060326 326.120072)">35–44</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="481.328736" y="326.120072" transform="rotate(-0 481.328736 326.120072)">45–54</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="575.597146" y="326.120072" transform="rotate(-0 575.597146 326.120072)">55–64</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="669.865555" y="326.120072" transform="rotate(-0 669.865555 326.120072)">65+</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="37.551598" transform="rotate(-0 143.389302 37.551598)">Masters or higher</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="99.055877" transform="rotate(-0 143.389302 99.055877)">Bachelors Degree</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="160.560156" transform="rotate(-0 143.389302 160.560156)">Some HE</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="222.064435" transform="rotate(-0 143.389302 222.064435)">Secondary School</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="143.389302" y="283.568714" transform="rotate(-0 143.389302 283.568714)">Less than Secondary School</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="198.523507" y="36.511754" transform="rotate(-0 198.523507 36.511754)">Omitted</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="292.791917" y="36.511754" transform="rotate(-0 292.791917 36.511754)">£15,100</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="387.060326" y="36.511754" transform="rotate(-0 387.060326 36.511754)">£29,350</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="481.328736" y="36.511754" transform="rotate(-0 481.328736 36.511754)">£28,000</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="575.597146" y="36.511754" transform="rotate(-0 575.597146 36.511754)">£23,170</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="669.865555" y="36.511754" transform="rotate(-0 669.865555 36.511754)">£16,400</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="198.523507" y="98.016033" transform="rotate(-0 198.523507 98.016033)">£50</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="292.791917" y="98.016033" transform="rotate(-0 292.791917 98.016033)">£11,580</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="387.060326" y="98.016033" transform="rotate(-0 387.060326 98.016033)">£24,000</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="481.328736" y="98.016033" transform="rotate(-0 481.328736 98.016033)">£22,100</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="575.597146" y="98.016033" transform="rotate(-0 575.597146 98.016033)">£27,400</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="669.865555" y="98.016033" transform="rotate(-0 669.865555 98.016033)">£15,570</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="198.523507" y="159.520312" transform="rotate(-0 198.523507 159.520312)">£2,750</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="292.791917" y="159.520312" transform="rotate(-0 292.791917 159.520312)">£12,000</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="387.060326" y="159.520312" transform="rotate(-0 387.060326 159.520312)">£18,050</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="481.328736" y="159.520312" transform="rotate(-0 481.328736 159.520312)">£18,410</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="575.597146" y="159.520312" transform="rotate(-0 575.597146 159.520312)">£21,260</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="669.865555" y="159.520312" transform="rotate(-0 669.865555 159.520312)">£14,200</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="198.523507" y="221.024592" transform="rotate(-0 198.523507 221.024592)">£5,300</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="292.791917" y="221.024592" transform="rotate(-0 292.791917 221.024592)">£12,000</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="387.060326" y="221.024592" transform="rotate(-0 387.060326 221.024592)">£15,000</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="481.328736" y="221.024592" transform="rotate(-0 481.328736 221.024592)">£15,000</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="575.597146" y="221.024592" transform="rotate(-0 575.597146 221.024592)">£17,820</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="669.865555" y="221.024592" transform="rotate(-0 669.865555 221.024592)">£12,035</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="198.523507" y="282.52887" transform="rotate(-0 198.523507 282.52887)">£3,100</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="292.791917" y="282.52887" transform="rotate(-0 292.791917 282.52887)">£8,100</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="387.060326" y="282.52887" transform="rotate(-0 387.060326 282.52887)">£9,350</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="481.328736" y="282.52887" transform="rotate(-0 481.328736 282.52887)">£11,000</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="575.597146" y="282.52887" transform="rotate(-0 575.597146 282.52887)">£10,100</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #123144" x="669.865555" y="282.52887" transform="rotate(-0 669.865555 282.52887)">£6,750</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf6e4a0aa19">
+   <rect x="151.389302" y="3.00024" width="565.610457" height="307.521395"/>
+  </clipPath>
+ </defs>
+</svg>
+<p>Female median minus male median. Grey indicates an omitted comparison.</p></div>
+
+<p>I required 30 people in each group to limit reliance on small cells. This descriptive rule excludes the youngest master's group and does not guarantee precision. The female median was higher in all 29 retained comparisons.</p>
+
+<p>For bachelor's degree holders aged 18–24, the medians were £15,050 and £15,000 (79 and 119 people). At 35–44 they were £55,000 and £31,000 (341 and 399 people). The £50 difference deserves particular caution because modest changes to the younger sample could change its direction.</p>
+
+<h2>How much do zeros matter?</h2>
+
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Scope</th>
+      <th>Group</th>
+      <th>People</th>
+      <th>Median</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>All recorded</td>
+      <td>Female</td>
+      <td>9583</td>
+      <td>£28,060</td>
+    </tr>
+    <tr>
+      <td>All recorded</td>
+      <td>Male</td>
+      <td>10506</td>
+      <td>£13,600</td>
+    </tr>
+    <tr>
+      <td>Positive only</td>
+      <td>Female</td>
+      <td>9051</td>
+      <td>£30,000</td>
+    </tr>
+    <tr>
+      <td>Positive only</td>
+      <td>Male</td>
+      <td>9129</td>
+      <td>£16,800</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Excluding zeros removes 532 female records (5.6%) and 1,377 male records (13.1%). The male median rises by £3,200, compared with £1,940 for the female group. The gap narrows by £1,260 to <strong>£13,200</strong>. Its direction survives this change, though the size depends on who is included.</p>
+
+<h2>What can we conclude?</h2>
+
+<p>Age and education reveal differences that the overall £14,460 gap conceals. Comparing people within the same broad age and education categories preserves the direction while revealing near parity in one group. Annual income does not measure hourly pay. The file lacks hours worked, occupation and sources of income. People within households may also share economic circumstances. These unweighted descriptions cannot establish discrimination, the return to a degree or a causal explanation.</p>
+
+<p><strong>Source.</strong> University of Wolverhampton, 7CS034 Data Science assessment brief and modified England household teaching dataset (2021). Methods follow <a href="https://r4ds.hadley.nz/">R for Data Science, 2nd edition</a>.</p>
+<footer>Reading copy generated with Python from the Quarto narrative and grouped summaries.</footer></html>

@@ -7,7 +7,7 @@ import streamlit as st
 
 st.set_page_config(page_title="England Income Explorer | John Bernard Conteh",
                    page_icon="📊", layout="wide", initial_sidebar_state="expanded")
-GITHUB_URL = "https://github.com/"
+GITHUB_URL = "https://github.com/JohnBernardConteh/england-income-explorer"
 LINKEDIN_URL = "www.linkedin.com/in/john-bernard-conteh-b23b83138"
 AGES = ["18–24","25–34","35–44","45–54","55–64","65+"]
 ED = ["Less than Secondary School","Secondary School","Some HE","Bachelors Degree","Masters or higher"]
